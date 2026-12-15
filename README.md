@@ -100,6 +100,23 @@ Turn off xqc-mode and go back to your usual tone.
 
 The mode names are cues for the model. They aren't persistent settings. Ask again in a new chat if you want the voice back.
 
+## Evaluation
+
+**Does personality affect code quality?** We tested one small part of that question. Would Codex skip redundant checks and keep useful ones?
+
+We ran 8 pilots, then 72 fresh sessions with `gpt-6.3-astra` across six TypeScript tasks. Only the 72 main runs count below.
+
+| Prompt | Redundant checks¹ | Passed as submitted |
+| --- | ---: | ---: |
+| A · Baseline | 1/12 | 17/18 |
+| B · XQC Mode | 1/12 | 18/18 |
+| C · Engineering guidance | 0/12 | 18/18 |
+| D · Both | 0/12 | 18/18 |
+
+¹ Four tasks tested redundancy. A and B kept the **exact same guard** once each. The one compile failure was a class method missing its class. Both groups with explicit guidance skipped the guard, but the difference came from one task. One model and six short tasks give us little evidence that the persona itself helps.
+
+[Full report](evaluations/2026-12-16/REPORT.md) · [Scores](evaluations/2026-12-16/scores.csv) · [Reproduce the study](evaluations/2026-12-16/REPRODUCTION.md) · [Raw data and scripts](https://github.com/tuostuo223/xqc-mode/releases/download/v0.1.0/xqc-mode-evaluation-2026-12-16.zip)
+
 ## v0.1.0 · Experimental
 
 Live activation in both clients, tone across long conversations, and interactions with other skills are still unverified. This is a style experiment. It makes no claim to improve reasoning or code quality.

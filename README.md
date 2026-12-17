@@ -100,22 +100,15 @@ Turn off xqc-mode and go back to your usual tone.
 
 The mode names are cues for the model. They aren't persistent settings. Ask again in a new chat if you want the voice back.
 
-## Evaluation
+## Research
 
-**Does personality affect code quality?** We tested one small part of that question. Would Codex skip redundant checks and keep useful ones?
+**Can an agent's own words change what it does next?** We tested this in five phases of Python maintenance tasks. Two promising patterns faded on repeat testing. Even identical histories sometimes led to different code outcomes. The study changed messages in the conversation history without loading XQC Mode.
 
-We ran 8 pilots, then 72 fresh sessions with `gpt-6.3-astra` across six TypeScript tasks. Only the 72 main runs count below.
+[Read the five-phase study](research/self-output-tone/README.md) · [中文摘要](research/self-output-tone/README.zh-CN.md) · [Data and reproduction](research/self-output-tone/REPRODUCTION.md)
 
-| Prompt | Redundant checks¹ | Passed as submitted |
-| --- | ---: | ---: |
-| A · Baseline | 1/12 | 17/18 |
-| B · XQC Mode | 1/12 | 18/18 |
-| C · Engineering guidance | 0/12 | 18/18 |
-| D · Both | 0/12 | 18/18 |
+**What happens when you load the full Skill?** In an earlier evaluation of 72 Codex sessions across six TypeScript tasks, the baseline and XQC Mode kept the same redundant guard once each. We found little evidence of a coding advantage from the persona.
 
-¹ Four tasks tested redundancy. A and B kept the **exact same guard** once each. The one compile failure was a class method missing its class. Both groups with explicit guidance skipped the guard, but the difference came from one task. One model and six short tasks give us little evidence that the persona itself helps.
-
-[Full report](evaluations/2026-12-16/REPORT.md) · [Scores](evaluations/2026-12-16/scores.csv) · [Reproduce the study](evaluations/2026-12-16/REPRODUCTION.md) · [Raw data and scripts](https://github.com/tuostuo223/xqc-mode/releases/download/v0.1.0/xqc-mode-evaluation-2026-12-16.zip)
+[Original evaluation](evaluations/2026-12-16/REPORT.md) · [Scores](evaluations/2026-12-16/scores.csv) · [Reproduction guide](evaluations/2026-12-16/REPRODUCTION.md) · [Evaluation archive](https://github.com/tuostuo223/xqc-mode/releases/download/v0.1.0/xqc-mode-evaluation-2026-12-16.zip)
 
 ## v0.1.0 · Experimental
 
